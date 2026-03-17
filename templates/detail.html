@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<!-- Single Product Start -->
+<div class="container-fluid shop py-5 mt-5">
+    <div class="container py-5">
+        <div class="row g-4 mb-5">
+            <!-- Product Image Section -->
+             <a></a> 
+            <div class="col-lg-5 col-xl-5 wow fadeInUp" data-wow-delay="0.1s">
+
+                <!-- Asosiy katta rasm -->
+                <div class="border rounded d-flex align-items-center justify-content-center p-4 bg-light mb-3" style="height: 400px;">
+                    {% if product.get_image %}
+                        <img id="mainProductImage"
+                             src="{{ product.get_image }}"
+                             class="img-fluid rounded"
+                             alt="{{ product.name }}"
+                             style="max-height: 350px; object-fit: contain;">
+                    {% else %}
+                        <span class="text-muted">Rasm mavjud emas</span>
+                    {% endif %}
+                </div>
+
+                <!-- Thumbnail rasmlar — loop ichida hamma rasm, takrorlanmaydi -->
+                {% if product.images.all %}
+                <div class="d-flex gap-2 overflow-x-auto pb-2">
+                    {% for image in product.images.all %}
+                    <div class="flex-shrink-0 border rounded p-1 {% if forloop.first %}border-primary{% endif %}"
+                         style="width: 80px; height: 80px; cursor: pointer;">
+                        <img src="{{ image.image.url }}"
+                             class="thumbnail-img img-fluid rounded"
+                             style="width: 100%; height: 100%; object-fit: cover;"
+                             alt="{{ product.name }} {{ forloop.counter }}">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Product Info Section -->
+            <div class="col-lg-7 col-xl-7 wow fadeInUp" data-wow-delay="0.3s">
+                <h3 class="fw-bold mb-3">{{ product.name }}</h3>
+                <p class="mb-3 text-muted">Category: {{ product.category }}</p>
+                <h4 class="fw-bold text-primary mb-3">{{ product.price }} so'm</h4>
+
+                <div class="d-flex flex-column mb-4">
+                    <small class="fs-6">Available: <strong class="text-success">{{ product.available }}</strong></small>
+                </div>
+
+                <p class="mb-4">
+                    {{ product.description|truncatewords:20 }}
+                </p>
+
+                <div class="input-group quantity mb-4" style="width: 130px;">
+                    <div class="input-group-btn">
+                        <button class="btn btn-sm btn-minus rounded-circle bg-light border">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <input type="text" class="form-control form-control-sm text-center border-0 bg-transparent" value="1">
+                    <div class="input-group-btn">
+                        <button class="btn btn-sm btn-plus rounded-circle bg-light border">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-primary border border-secondary rounded-pill px-5 py-3 text-white">
+                    <i class="fa fa-shopping-bag me-2"></i> Add to cart
+                </a>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<!-- Single Product End -->
+
+<script>
+    document.querySelectorAll('.thumbnail-img').forEach(function(thumbnail) {
+        thumbnail.addEventListener('click', function() {
+            document.getElementById('mainProductImage').src = this.src;
+        });
+    });
+
+    document.querySelectorAll('.thumbnail-img').forEach(function(thumbnail) {
+        thumbnail.addEventListener('click', function() {
+            document.querySelectorAll('.thumbnail-img').forEach(function(img) {
+                img.closest('div').classList.remove('border-primary');
+                img.closest('div').classList.add('border');
+            });
+            this.closest('div').classList.add('border-primary');
+            this.closest('div').classList.remove('border');
+        });
+    });
+</script>
+
+{% endblock main %}
+
+{% block footer %}
+{% endblock footer %}

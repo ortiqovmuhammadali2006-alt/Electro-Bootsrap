@@ -1,0 +1,30 @@
+{% load static %}
+<div class="container-fluid bg-light py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2s">
+                <a href="#" class="d-flex align-items-center justify-content-between border bg-white rounded p-4">
+                    <div>
+                        <p class="text-muted mb-3"> Hammasi siz uchun !!! </p>
+                        <h3 class="text-primary"> {{ product.name }} </h3>
+                        <h1 class="display-3 text-secondary mb-0"> 
+                            {{ product.discount }}% 
+                            <span class="text-primary fw-normal">
+                                {% if product.is_sale %} 
+                                    {{ product.is_sale }}
+                                    <h6 class="text-muted mb-3"> Bu mahsulot chegirmada xarid qilishingiz mumkin!!! </h6> 
+                                {% else %}
+                                    {{ product.is_sale}} <br>
+                                    <h6 class="text-muted mb-3"> Bu mahsulot chegirmada emas!!! </h6>
+                                {% endif %} 
+                            </span>
+                        </h1>
+                    </div>
+                    <img src="{{ product.get_image }}" class="img-fluid" alt="">
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
